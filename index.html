@@ -442,7 +442,7 @@ ul { list-style: none; }
 
 @media (min-width: 700px) {
   .shop-grid {
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: 1fr 1.15fr;
     align-items: start;
   }
 }
@@ -466,7 +466,6 @@ ul { list-style: none; }
   gap: 1rem;
 }
 
-/* Live color preview — round medallion SVG */
 .medallion-wrap {
   width: 200px;
   height: 230px;
@@ -600,12 +599,167 @@ ul { list-style: none; }
   border: 1px solid rgba(0,0,0,0.12);
 }
 
-/* Quantity stepper */
-.qty-stepper {
+/* Add combo row */
+.add-combo-row {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
 }
+.add-qty-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--border-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.25rem;
+}
+.add-qty-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.add-qty-btn:hover { background: var(--card); }
+.add-qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.btn-add-combo {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(198, 146, 58, 0.3);
+  transition: background 0.15s;
+}
+.btn-add-combo:hover { background: var(--accent-hover); }
+
+/* Bulk progress banner */
+.bulk-banner {
+  background: var(--accent-soft);
+  border: 1px solid rgba(198, 146, 58, 0.35);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.4;
+}
+.bulk-banner.unlocked {
+  background: #D1FAE5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+.bulk-banner.empty {
+  background: var(--border-soft);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* Cart list */
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.cart-empty {
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  background: var(--border-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.cart-dots {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.cart-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.12);
+}
+.cart-label {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+  min-width: 0;
+}
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+.cart-qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.cart-qty-btn:hover { background: var(--accent-soft); }
+.cart-qty {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.cart-remove {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.15rem;
+  transition: color 0.15s, background 0.15s;
+}
+.cart-remove:hover {
+  color: #DC2626;
+  background: #FEE2E2;
+}
+
 .qty-btn {
   width: 40px;
   height: 40px;
@@ -627,55 +781,6 @@ ul { list-style: none; }
 .qty-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-}
-.qty-value {
-  min-width: 48px;
-  text-align: center;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-.qty-unit {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-left: 0.25rem;
-}
-.bulk-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.65rem;
-  padding: 0.55rem 0.9rem;
-  border-radius: 999px;
-  border: 2px solid var(--border);
-  background: var(--card);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
-  width: 100%;
-  justify-content: center;
-}
-.bulk-pill:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-.bulk-pill.active {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: white;
-}
-.bulk-pill .save-badge {
-  background: #059669;
-  color: white;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.15rem 0.4rem;
-  border-radius: 6px;
-  letter-spacing: 0.02em;
-}
-.bulk-pill.active .save-badge {
-  background: rgba(255,255,255,0.25);
 }
 
 .delivery-toggles {
@@ -712,6 +817,10 @@ ul { list-style: none; }
   font-size: 0.95rem;
   padding: 0.3rem 0;
   color: var(--text-muted);
+}
+.summary-row.savings {
+  color: var(--success);
+  font-weight: 600;
 }
 .summary-row.total {
   border-top: 1px solid var(--border);
@@ -1004,7 +1113,7 @@ ul { list-style: none; }
   </header>
 
   <main>
-    <!-- SECTION 1: Daily Verse (NFC Landing) -->
+    <!-- SECTION 1: Daily Verse -->
     <section class="section daily-verse-section" id="daily-verse">
       <div class="container">
         <p class="eyebrow">Today's Scripture</p>
@@ -1050,7 +1159,7 @@ ul { list-style: none; }
       </div>
     </section>
 
-    <!-- SECTION 2: Interactive Bible Reader -->
+    <!-- SECTION 2: Bible Reader -->
     <section class="section bible-section" id="bible-reader">
       <div class="container">
         <div class="section-header">
@@ -1115,60 +1224,40 @@ ul { list-style: none; }
       <div class="container">
         <div class="section-header">
           <h2>Shop CrossTap Keychains</h2>
-          <p class="section-sub">$5 each · Instant NFC access to Scripture · No app required</p>
+          <p class="section-sub">$5 each · Mix colors in one order · 10-packs just $40</p>
         </div>
 
         <div class="shop-grid">
           <div class="product-card">
             <div class="product-visual">
-              <!-- Live Color Preview — round medallion only -->
               <div class="medallion-wrap">
                 <svg class="medallion-svg" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
-                    <!-- Soft drop shadow for the cross (3D depth) -->
                     <filter id="crossShadow" x="-30%" y="-30%" width="160%" height="160%">
                       <feDropShadow dx="0.8" dy="1.6" stdDeviation="1.4" flood-color="#000" flood-opacity="0.35"/>
                     </filter>
-                    <!-- Subtle disc edge shading -->
                     <radialGradient id="discShade" cx="42%" cy="38%" r="62%">
                       <stop offset="0%" stop-color="rgba(255,255,255,0.14)"/>
                       <stop offset="55%" stop-color="rgba(255,255,255,0)"/>
                       <stop offset="100%" stop-color="rgba(0,0,0,0.18)"/>
                     </radialGradient>
                   </defs>
-
-                  <!-- Split metal keyring (sits above, passes through bail hole) -->
                   <ellipse cx="100" cy="22" rx="15" ry="15" fill="none" stroke="#9CA3AF" stroke-width="5"/>
                   <ellipse cx="100" cy="22" rx="8.5" ry="8.5" fill="none" stroke="#D1D5DB" stroke-width="2.2"/>
-                  <!-- Small gap in ring to suggest split keyring -->
                   <path d="M100 7.5 A14.5 14.5 0 0 1 113 18" fill="none" stroke="#E5E7EB" stroke-width="5.5" stroke-linecap="round"/>
-
-                  <!-- Bail / tab: solid attachment fused to top of disc, with hole for keyring -->
-                  <!-- Outer bail body (same fill as disc base so it reads as one piece) -->
                   <path id="bailOuter" d="M86 48
                     C86 36, 86 28, 100 28
                     C114 28, 114 36, 114 48
                     L114 52
                     Q100 48 86 52
                     Z" fill="#1a1a1a"/>
-                  <!-- Inner hole of bail (transparent so ring shows through) -->
                   <ellipse cx="100" cy="36" rx="7" ry="6.5" fill="#F5E9D4"/>
-
-                  <!-- Main circular disc -->
                   <circle id="discBase" cx="100" cy="128" r="78" fill="#1a1a1a"/>
-                  <!-- Soft 3D shading overlay -->
                   <circle cx="100" cy="128" r="78" fill="url(#discShade)"/>
-                  <!-- Thin outer rim highlight -->
                   <circle cx="100" cy="128" r="78" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
-
-                  <!-- Contrasting inner ring border -->
                   <circle id="discRing" cx="100" cy="128" r="66" fill="none" stroke="#FFFFFF" stroke-width="5.5"/>
-
-                  <!-- Refined slim cross with rounded ends + drop shadow -->
                   <g id="crossGroup" filter="url(#crossShadow)">
-                    <!-- Vertical bar -->
                     <rect id="crossVert" x="93.5" y="88" width="13" height="80" rx="6.5" ry="6.5" fill="#FFFFFF"/>
-                    <!-- Horizontal bar -->
                     <rect id="crossHoriz" x="68" y="114.5" width="64" height="13" rx="6.5" ry="6.5" fill="#FFFFFF"/>
                   </g>
                 </svg>
@@ -1178,38 +1267,44 @@ ul { list-style: none; }
 
             <div class="product-info">
               <h3>CrossTap NFC Keychain</h3>
-              <p class="price">$5.00 <span class="price-note">each</span></p>
+              <p class="price">$5.00 <span class="price-note">each · $40 per 10-pack</span></p>
               <ul class="product-features">
                 <li>Durable, lightweight 3D-printed round medallion with recessed cross inlay</li>
                 <li>Built-in NTAG215 NFC chip — no battery, no app, no subscription</li>
                 <li>Heavy-duty split keyring included</li>
-                <li>Instant tap opens Daily Verse &amp; full Bible</li>
+                <li>Mix any colors in one order — bulk discount applies to total quantity</li>
               </ul>
             </div>
           </div>
 
           <div class="order-customizer">
-            <h3>Customize Your Order</h3>
+            <h3>Build Your Order</h3>
 
             <div class="form-group">
-              <label>Base, Cross &amp; Ring Color</label>
+              <label>Preview a Color Combo</label>
               <div class="color-swatches" id="colorSwatches" role="radiogroup" aria-label="Color options">
                 <!-- populated by JS -->
               </div>
             </div>
 
-            <div class="form-group">
-              <label>Quantity</label>
-              <div class="qty-stepper">
-                <button type="button" class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
-                <span class="qty-value" id="qtyValue">1</span>
-                <span class="qty-unit">keychain</span>
-                <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+            <div class="add-combo-row">
+              <div class="add-qty-stepper">
+                <button type="button" class="add-qty-btn" id="addQtyMinus" aria-label="Decrease">−</button>
+                <span class="add-qty-value" id="addQtyValue">1</span>
+                <button type="button" class="add-qty-btn" id="addQtyPlus" aria-label="Increase">+</button>
               </div>
-              <button type="button" class="bulk-pill" id="bulkPill">
-                Church / Youth Group 10-Pack — $40.00
-                <span class="save-badge">Save $10</span>
-              </button>
+              <button type="button" class="btn-add-combo" id="addComboBtn">+ Add This Combo to Order</button>
+            </div>
+
+            <div class="bulk-banner empty" id="bulkBanner">
+              Add keychains to unlock 10-pack bulk pricing ($4 each)
+            </div>
+
+            <div class="form-group">
+              <label>Your Order</label>
+              <div class="cart-list" id="cartList">
+                <div class="cart-empty" id="cartEmpty">No keychains added yet. Preview a color above and tap “Add This Combo.”</div>
+              </div>
             </div>
 
             <div class="form-group">
@@ -1228,8 +1323,16 @@ ul { list-style: none; }
 
             <div class="order-summary" id="orderSummary">
               <div class="summary-row">
+                <span>Total Keychains</span>
+                <span id="qtyDisplay">0</span>
+              </div>
+              <div class="summary-row">
                 <span>Subtotal</span>
-                <span id="subtotalDisplay">$5.00</span>
+                <span id="subtotalDisplay">$0.00</span>
+              </div>
+              <div class="summary-row savings hidden" id="savingsRow">
+                <span>Bulk Savings</span>
+                <span id="savingsDisplay">−$0.00</span>
               </div>
               <div class="summary-row">
                 <span>Shipping</span>
@@ -1237,11 +1340,11 @@ ul { list-style: none; }
               </div>
               <div class="summary-row total">
                 <span>Total</span>
-                <span id="totalDisplay">$5.00</span>
+                <span id="totalDisplay">$0.00</span>
               </div>
             </div>
 
-            <button class="btn btn-primary btn-full" id="openCheckoutBtn">Continue to Checkout</button>
+            <button class="btn btn-primary btn-full" id="openCheckoutBtn" disabled>Continue to Checkout</button>
           </div>
         </div>
       </div>
@@ -1314,7 +1417,7 @@ ul { list-style: none; }
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Yes. Use the bulk 10-pack option in the shop or choose “Custom Two-Tone Request” and leave a note at checkout. We love supporting churches and youth groups.</p>
+              <p>Yes. Mix colors in one order and unlock bulk 10-pack pricing automatically, or choose “Custom Two-Tone Request” and leave a note at checkout. We love supporting churches and youth groups.</p>
             </div>
           </div>
         </div>
@@ -1377,10 +1480,10 @@ ul { list-style: none; }
         </div>
 
         <div class="order-summary modal-summary">
-          <div class="summary-row"><span>Color</span><span id="modalColor"></span></div>
-          <div class="summary-row"><span>Quantity</span><span id="modalQty"></span></div>
-          <div class="summary-row"><span>Delivery</span><span id="modalDelivery"></span></div>
-          <div class="summary-row total"><span>Total</span><span id="modalTotal"></span></div>
+          <div class="summary-row"><span>Items</span><span id="modalBreakdown">—</span></div>
+          <div class="summary-row"><span>Quantity</span><span id="modalQty">0</span></div>
+          <div class="summary-row"><span>Delivery</span><span id="modalDelivery">—</span></div>
+          <div class="summary-row total"><span>Total</span><span id="modalTotal">$0.00</span></div>
         </div>
 
         <button type="submit" class="btn btn-primary btn-full" id="placeOrderBtn">Place Order</button>
@@ -1540,8 +1643,9 @@ ul { list-style: none; }
   let dailyVerseData = null;
   let selectedColor = COLOR_OPTIONS[0];
   let fontSize = 'medium';
-  let quantity = 1;
-  let isBulk = false;
+  let addQty = 1;
+  /** @type {{ id: string, label: string, base: string, cross: string, qty: number }[]} */
+  let cart = [];
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => document.querySelectorAll(sel);
@@ -1804,7 +1908,7 @@ ul { list-style: none; }
     loadChapter();
   }
 
-  // ---------- Shop ----------
+  // ---------- Shop / Cart ----------
   function updateMedallionPreview() {
     const base = selectedColor.base;
     const cross = selectedColor.cross;
@@ -1822,27 +1926,128 @@ ul { list-style: none; }
     if (label) label.textContent = selectedColor.label;
   }
 
-  function calcTotals() {
-    const qty = isBulk ? 10 : quantity;
-    const subtotal = isBulk ? 40 : quantity * 5;
-    const delivery = document.querySelector('input[name="delivery"]:checked').value;
-    const shipping = delivery === 'shipping' ? 4.5 : 0;
-    const total = subtotal + shipping;
+  function totalKeychains() {
+    return cart.reduce((sum, item) => sum + item.qty, 0);
+  }
 
-    $('#subtotalDisplay').textContent = `$${subtotal.toFixed(2)}`;
+  /** Pricing: every full group of 10 = $40; remainder = $5 each */
+  function calcPricing(totalQty) {
+    const packs = Math.floor(totalQty / 10);
+    const remainder = totalQty % 10;
+    const subtotal = packs * 40 + remainder * 5;
+    const fullPrice = totalQty * 5;
+    const savings = fullPrice - subtotal;
+    return { packs, remainder, subtotal, fullPrice, savings };
+  }
+
+  function getDelivery() {
+    return document.querySelector('input[name="delivery"]:checked').value;
+  }
+
+  function calcTotals() {
+    const qty = totalKeychains();
+    const pricing = calcPricing(qty);
+    const delivery = getDelivery();
+    const shipping = delivery === 'shipping' ? 4.5 : 0;
+    const total = pricing.subtotal + shipping;
+
+    $('#qtyDisplay').textContent = String(qty);
+    $('#subtotalDisplay').textContent = `$${pricing.subtotal.toFixed(2)}`;
     $('#shippingDisplay').textContent = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
     $('#totalDisplay').textContent = `$${total.toFixed(2)}`;
 
-    const unit = $('#qtyValue');
-    if (unit) unit.textContent = isBulk ? '10' : String(quantity);
-    const unitLabel = document.querySelector('.qty-unit');
-    if (unitLabel) unitLabel.textContent = (isBulk || quantity > 1) ? 'keychains' : 'keychain';
+    const savingsRow = $('#savingsRow');
+    if (pricing.savings > 0) {
+      savingsRow.classList.remove('hidden');
+      $('#savingsDisplay').textContent = `−$${pricing.savings.toFixed(2)}`;
+    } else {
+      savingsRow.classList.add('hidden');
+    }
 
-    $('#qtyMinus').disabled = isBulk || quantity <= 1;
-    $('#qtyPlus').disabled = isBulk || quantity >= 9;
-    $('#bulkPill').classList.toggle('active', isBulk);
+    // Bulk banner
+    const banner = $('#bulkBanner');
+    if (qty === 0) {
+      banner.className = 'bulk-banner empty';
+      banner.textContent = 'Add keychains to unlock 10-pack bulk pricing ($4 each)';
+    } else if (qty >= 10) {
+      banner.className = 'bulk-banner unlocked';
+      const packNote = pricing.packs > 1 ? `${pricing.packs}× 10-pack rate applied` : '10-Pack Bulk Discount Applied!';
+      banner.textContent = pricing.savings > 0
+        ? `${packNote} — you saved $${pricing.savings.toFixed(2)}`
+        : packNote;
+    } else {
+      banner.className = 'bulk-banner';
+      const need = 10 - qty;
+      banner.textContent = `Add ${need} more keychain${need === 1 ? '' : 's'} to unlock the $40 10-pack rate!`;
+    }
 
-    return { qty, subtotal, shipping, total, delivery, isBulk };
+    $('#openCheckoutBtn').disabled = qty === 0;
+
+    return {
+      qty,
+      subtotal: pricing.subtotal,
+      savings: pricing.savings,
+      shipping,
+      total,
+      delivery,
+      packs: pricing.packs,
+      pricingTier: pricing.packs > 0 ? `${pricing.packs}× 10-pack bulk ($4/ea) + ${pricing.remainder} regular` : 'Regular ($5 each)'
+    };
+  }
+
+  function shortLabel(label) {
+    return label
+      .replace(' Base + ', ' + ')
+      .replace(' Cross & Ring', '')
+      .replace('Matte Black', 'Black')
+      .replace('Crisp White', 'White');
+  }
+
+  function renderCart() {
+    const list = $('#cartList');
+    if (cart.length === 0) {
+      list.innerHTML = '<div class="cart-empty" id="cartEmpty">No keychains added yet. Preview a color above and tap “Add This Combo.”</div>';
+      calcTotals();
+      return;
+    }
+
+    list.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item" data-idx="${idx}">
+        <div class="cart-dots">
+          <span class="cart-dot" style="background:${item.base}"></span>
+          <span class="cart-dot" style="background:${item.cross}"></span>
+        </div>
+        <div class="cart-label">${item.label}</div>
+        <div class="cart-controls">
+          <button type="button" class="cart-qty-btn" data-action="dec" data-idx="${idx}" aria-label="Decrease">−</button>
+          <span class="cart-qty">${item.qty}</span>
+          <button type="button" class="cart-qty-btn" data-action="inc" data-idx="${idx}" aria-label="Increase">+</button>
+          <button type="button" class="cart-remove" data-action="remove" data-idx="${idx}" aria-label="Remove">×</button>
+        </div>
+      </div>
+    `).join('');
+
+    list.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.idx, 10);
+        const action = btn.dataset.action;
+        if (action === 'inc') cart[idx].qty += 1;
+        else if (action === 'dec') {
+          cart[idx].qty -= 1;
+          if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        } else if (action === 'remove') {
+          cart.splice(idx, 1);
+        }
+        renderCart();
+      });
+    });
+
+    calcTotals();
+  }
+
+  function orderBreakdownText() {
+    if (cart.length === 0) return 'None';
+    return cart.map(i => `${i.qty}x ${shortLabel(i.label)}`).join(' | ');
   }
 
   function initShop() {
@@ -1879,54 +2084,64 @@ ul { list-style: none; }
       updateMedallionPreview();
     }
 
-    $('#qtyMinus').addEventListener('click', () => {
-      if (isBulk) {
-        isBulk = false;
-        quantity = 9;
-      } else if (quantity > 1) {
-        quantity--;
-      }
-      calcTotals();
-    });
-    $('#qtyPlus').addEventListener('click', () => {
-      if (isBulk) return;
-      if (quantity < 9) {
-        quantity++;
-        calcTotals();
+    // Add-qty stepper
+    $('#addQtyMinus').addEventListener('click', () => {
+      if (addQty > 1) {
+        addQty--;
+        $('#addQtyValue').textContent = String(addQty);
       }
     });
-    $('#bulkPill').addEventListener('click', () => {
-      isBulk = !isBulk;
-      if (isBulk) quantity = 10;
-      else quantity = 1;
-      calcTotals();
+    $('#addQtyPlus').addEventListener('click', () => {
+      if (addQty < 50) {
+        addQty++;
+        $('#addQtyValue').textContent = String(addQty);
+      }
+    });
+
+    $('#addComboBtn').addEventListener('click', () => {
+      const existing = cart.find(i => i.id === selectedColor.id);
+      if (existing) {
+        existing.qty += addQty;
+      } else {
+        cart.push({
+          id: selectedColor.id,
+          label: selectedColor.label,
+          base: selectedColor.base,
+          cross: selectedColor.cross,
+          qty: addQty
+        });
+      }
+      showToast(`Added ${addQty}× ${shortLabel(selectedColor.label)}`);
+      addQty = 1;
+      $('#addQtyValue').textContent = '1';
+      renderCart();
     });
 
     $$('input[name="delivery"]').forEach(r => r.addEventListener('change', () => {
       calcTotals();
       const addr = $('#addressGroup');
-      addr.style.display = document.querySelector('input[name="delivery"]:checked').value === 'shipping' ? 'block' : 'none';
+      addr.style.display = getDelivery() === 'shipping' ? 'block' : 'none';
     }));
 
     updateMedallionPreview();
-    calcTotals();
+    renderCart();
 
     const modal = $('#checkoutModal');
     const confirmModal = $('#confirmModal');
     const placeOrderBtn = $('#placeOrderBtn');
 
     $('#openCheckoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('Add at least one keychain combo to your order first.');
+        return;
+      }
       const totals = calcTotals();
-      $('#modalColor').textContent = selectedColor.label;
-      $('#modalQty').textContent = totals.isBulk ? '10-Pack (Bulk)' : String(totals.qty);
+      $('#modalBreakdown').textContent = orderBreakdownText();
+      $('#modalQty').textContent = String(totals.qty);
       $('#modalDelivery').textContent = totals.delivery === 'pickup' ? 'Local Pickup (Free)' : 'US Shipping ($4.50)';
       $('#modalTotal').textContent = `$${totals.total.toFixed(2)}`;
       $('#addressGroup').style.display = totals.delivery === 'shipping' ? 'block' : 'none';
-      if (totals.delivery === 'shipping') {
-        $('#shippingAddress').required = true;
-      } else {
-        $('#shippingAddress').required = false;
-      }
+      $('#shippingAddress').required = totals.delivery === 'shipping';
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     });
@@ -1941,6 +2156,11 @@ ul { list-style: none; }
 
     $('#checkoutForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (cart.length === 0) {
+        showToast('Add at least one keychain combo to your order first.');
+        return;
+      }
+
       const name = $('#customerName').value.trim();
       const email = $('#customerEmail').value.trim();
       const phone = $('#customerPhone').value.trim();
@@ -1949,21 +2169,23 @@ ul { list-style: none; }
       if (!name || !email) return;
 
       const totals = calcTotals();
-      const qtyLabel = totals.isBulk ? '10-Pack ($40.00)' : `${totals.qty} ($${totals.subtotal.toFixed(2)})`;
+      const breakdown = orderBreakdownText();
 
       placeOrderBtn.disabled = true;
       placeOrderBtn.textContent = 'Sending Order…';
 
       const payload = {
-        _subject: `New CrossTap Order — ${qtyLabel} (${selectedColor.label})`,
+        _subject: `New CrossTap Order — ${totals.qty} keychains ($${totals.total.toFixed(2)})`,
         'Customer Name': name,
         'Email': email,
         'Phone': phone || 'Not provided',
-        'Keychain Color': selectedColor.label,
-        'Quantity': totals.isBulk ? '10-Pack ($40.00)' : `${totals.qty} ($${totals.subtotal.toFixed(2)})`,
-        'Delivery Method': totals.delivery === 'pickup' ? 'Local Pickup — Cumming, GA (Free)' : 'US Shipping ($4.50)',
+        'Order_Breakdown': breakdown,
+        'Total_Quantity': String(totals.qty),
+        'Pricing_Tier': totals.pricingTier,
+        'Bulk_Savings': totals.savings > 0 ? `$${totals.savings.toFixed(2)}` : 'None',
+        'Delivery_Method': totals.delivery === 'pickup' ? 'Local Pickup — Cumming, GA (Free)' : 'US Shipping ($4.50)',
         'Shipping Address': totals.delivery === 'shipping' ? (address || 'Not provided') : 'N/A (Local Pickup)',
-        'Order Total': `$${totals.total.toFixed(2)}`,
+        'Order_Total': `$${totals.total.toFixed(2)}`,
         'Customer Notes': notes || 'None'
       };
 
@@ -1981,10 +2203,12 @@ ul { list-style: none; }
           closeCheckout();
           const deliveryNote = totals.delivery === 'pickup' ? 'Cumming, GA pickup' : 'shipping';
           $('#confirmMessage').textContent =
-            `Thank you, ${name}! Your order for ${qtyLabel} (${selectedColor.label}) totaling $${totals.total.toFixed(2)} has been sent. We'll email ${email} shortly with payment and ${deliveryNote} details.`;
+            `Thank you, ${name}! Your order for ${totals.qty} keychain${totals.qty === 1 ? '' : 's'} (${breakdown}) totaling $${totals.total.toFixed(2)} has been sent. We'll email ${email} shortly with payment and ${deliveryNote} details.`;
           confirmModal.classList.remove('hidden');
           document.body.style.overflow = 'hidden';
           $('#checkoutForm').reset();
+          cart = [];
+          renderCart();
         } else {
           throw new Error('Formspree error');
         }
