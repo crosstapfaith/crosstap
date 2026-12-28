@@ -1,6 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style>
+  html:not(.keychain-verified) body {
+    visibility: hidden !important;
+  }
+</style>
+
+<script>
+(async function () {
+  const code = new URLSearchParams(
+    window.location.search
+  ).get("code");
+
+  function deny(message) {
+    function showMessage() {
+      document.body.textContent = message;
+      document.documentElement.classList.add(
+        "keychain-verified"
+      );
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener(
+        "DOMContentLoaded", showMessage
+      );
+    } else {
+      showMessage();
+    }
+  }
+
+  if (!code) {
+    deny("Please tap your CrossTap keychain to continue.");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://xtcovwsulrvljjzozutb.supabase.co/functions/v1/verify-keychain",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ code })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Verification unavailable");
+    }
+
+    const result = await response.json();
+
+    if (result.valid === true) {
+      document.documentElement.classList.add(
+        "keychain-verified"
+      );
+    } else {
+      deny("Invalid CrossTap keychain.");
+    }
+  } catch {
+    deny("Unable to verify. Please try again.");
+  }
+})();
+</script>  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="CrossTap — daily Scripture and an interactive Bible reader. Faith at your fingertips." />
